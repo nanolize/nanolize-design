@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Nanolize 字体与配色方案</title>
+<title data-zh="Nanolize 字体与配色方案">Nanolize Typography and Color</title>
+<meta name="description" content="Explore the Nanolize color scales, interface tokens, contrast ratios, and type samples for light and dark themes.">
 <link rel="stylesheet" href="colors.css">
 <link rel="stylesheet" href="type.css">
 <style>
@@ -16,7 +17,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font
 h1,h2,h3,h4,p,ul,ol,table{margin:0}
 ul,ol{padding:0;list-style:none}
 a{color:inherit}
-main{max-width:1180px;margin-inline:auto;padding:56px max(16px,3vw) 120px}
+main{max-width:1180px;margin-inline:auto;padding:0 max(16px,3vw) 120px}
 .m{font-family:var(--mono);font-size:var(--text-2);line-height:1.5;color:var(--ink-3)}
 code{font-family:var(--mono);font-size:.86em;color:var(--ink-2)}
 .top h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.3rem,5.2vw,3.7rem);line-height:1.1;letter-spacing:-.02em;margin-top:10px}
@@ -24,7 +25,7 @@ code{font-family:var(--mono);font-size:.86em;color:var(--ink-2)}
 .jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .jump a{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line-strong);font-size:var(--text-5);color:var(--ink-2);text-decoration:none}
 .jump a:hover{color:var(--ink);box-shadow:inset 0 0 0 1px var(--gray-9)}
-.sec{margin-top:104px;scroll-margin-top:20px}
+.sec{margin-top:104px}
 .sec>.m{color:var(--green)}
 .sec>h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,3.8vw,2.7rem);line-height:1.12;letter-spacing:-.02em;margin-top:6px}
 .sec>h2+p,.lede{margin-top:14px;max-width:47em;color:var(--ink-2)}
@@ -61,7 +62,7 @@ h3+p{max-width:47em;color:var(--ink-2)}
 table{width:100%;border-collapse:collapse;font-size:var(--text-5);line-height:1.5}
 th,td{text-align:left;padding:11px 16px;border-top:1px solid var(--line-2);vertical-align:top}
 thead th{border-top:0;font-family:var(--mono);font-size:var(--text-2);font-weight:400;color:var(--ink-3);white-space:nowrap}
-td code,th code{white-space:nowrap}
+td code,th code,#colour td:first-child{white-space:nowrap}
 td.n{font-family:var(--mono);font-size:var(--text-3);font-variant-numeric:tabular-nums;white-space:nowrap}
 .dot{display:inline-block;width:12px;height:12px;border-radius:4px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(127,127,127,.3);vertical-align:-1px;margin-right:8px}
 .pass{color:var(--ok-text)} .fail{color:var(--bad-text)}
@@ -102,157 +103,208 @@ td.n{font-family:var(--mono);font-size:var(--text-3);font-variant-numeric:tabula
 .ramp>div{display:grid;grid-template-columns:minmax(0,14rem) minmax(0,1fr);gap:6px 32px;align-items:baseline;padding-block:14px;border-bottom:1px solid var(--line)}
 .ramp .show{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding-block:.16em}
 @media (max-width:700px){.face,.ramp>div{grid-template-columns:minmax(0,1fr)}.ramp .show{white-space:normal}}
+
+/* Keep the switch within reach without covering section links. */
+:root{--bar-height:76px}
+.masthead{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:var(--bar-height);margin-bottom:34px;background:var(--bg);border-bottom:1px solid var(--line)}
+.masthead .m{color:var(--ink-2)}
+.language:not([hidden]){display:inline-flex;flex:0 0 108px;min-height:44px;justify-content:center;align-items:center;gap:9px;background:var(--panel);border:1px solid var(--line-strong);border-radius:999px;color:var(--ink);font:500 var(--text-4)/1.2 var(--sans);cursor:pointer;touch-action:manipulation}
+.language svg{color:var(--green)}
+.language:hover{border-color:var(--green)}
+.language:active{background:var(--gray-3)}
+.language:focus-visible,.jump a:focus-visible{outline:2px solid var(--green);outline-offset:4px}
+.sec,#sizes{scroll-margin-top:calc(var(--bar-height) + 18px)}
+.top h1,.sec>h2{text-wrap:balance}
+.top>p,.sec>h2+p,.find li{text-wrap:pretty}
+.node .tag{justify-self:start;max-width:100%;min-height:30px;height:auto;padding:6px 10px;white-space:normal;line-height:1.25}
+.node .tag::before{flex-shrink:0}
+.node{min-width:0;overflow-wrap:anywhere}
+@media (min-width:861px) and (max-width:1100px){
+  .node{padding-inline:10px}
+  .node .tag{font-size:var(--text-2);padding-inline:6px;gap:4px}
+}
+@media (min-width:861px) and (max-width:1120px),(max-width:510px){
+  .sw span b{display:block}
+}
+@media (max-width:620px){
+  :root{--bar-height:64px}
+  .masthead{margin-bottom:24px}
+  .language:not([hidden]){flex-basis:100px;gap:7px}
+  .jump{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .jump a{justify-content:center;min-height:44px;height:auto;text-align:center;padding:4px 2px;font-size:var(--text-4);line-height:1.25}
+  .sec{margin-top:72px}
+  th,td{padding:10px 9px}
+  table{font-size:var(--text-4)}
+  #contrast td.n{font-size:var(--text-2)}
+  #colour table,#use table,#files table{min-width:32rem}
+  .ramp .show,.box,.sec>p{overflow-wrap:anywhere}
+}
+@media (max-width:360px){
+  .masthead .m,.jump a{font-size:var(--text-2)}
+  #contrast th,#contrast td{padding-inline:6px}
+  .steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
 </style>
 </head>
 <body>
 <main>
+  <div class="masthead">
+    <p class="m" data-zh="nanolize · 字体与配色">nanolize · design guide</p>
+    <button class="language" type="button" hidden aria-label="Switch to Simplified Chinese (中文)" title="Switch to Simplified Chinese">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.5"/>
+        <ellipse cx="12" cy="12" rx="4.1" ry="9.5"/>
+        <path d="M2.5 12h19"/>
+      </svg>
+      <span lang="zh-CN">中文</span>
+    </button>
+  </div>
   <header class="top">
-    <p class="m">nanolize · 字体与配色</p>
-    <h1>Nanolize 的字体与配色</h1>
-    <p>配色是 5 条色阶：NVIDIA 绿、一条近乎无色的灰，以及红、黄、蓝三个功能色；每条 12 级，深浅两套。字体是三款开源字体：Source Serif 4 做标题，DM Sans 做正文和界面，Geist Mono 做读数和代码，由站点自己托管。下面依次是每一项的取值和用法。</p>
-    <nav class="jump" aria-label="章节"><a href="#colour">色阶</a><a href="#use">取色的名字</a><a href="#contrast">对比度</a><a href="#type">字体</a><a href="#sizes">字号</a><a href="#files">字体文件</a></nav>
+    <h1 data-zh="Nanolize 的字体与配色">Nanolize typography and color</h1>
+    <p data-zh="配色是 5 条色阶：NVIDIA 绿、一条近乎无色的灰，以及红、黄、蓝三个功能色；每条 12 级，深浅两套。字体是三款开源字体：Source Serif 4 做标题，DM Sans 做正文和界面，Geist Mono 做读数和代码，由站点自己托管。下面依次是每一项的取值和用法。">Explore five 12-step color scales in light and dark themes, then compare three self-hosted, open-source typefaces. Nanolize uses Source Serif 4 for headings, DM Sans for body text and controls, and Geist Mono for numbers and code.</p>
+    <nav class="jump" aria-label="Guide sections"><a href="#colour" data-zh="色阶">Color scales</a><a href="#use" data-zh="取色的名字">Color tokens</a><a href="#contrast" data-zh="对比度">Contrast</a><a href="#type" data-zh="字体">Typefaces</a><a href="#sizes" data-zh="字号">Type sizes</a><a href="#files" data-zh="字体文件">Font files</a></nav>
   </header>
 
   <section class="sec" id="colour">
-    <p class="m">01 色阶</p>
-    <h2>NVIDIA 绿，一条近乎无色的灰，三个功能色</h2>
-    <p>每条色阶由一个种子色算出来。绿是 NVIDIA 绿本身，其余四个取自 NVIDIA 开源的设计系统 Elements。</p>
+    <p class="m" data-zh="01 色阶">01 Color scales</p>
+    <h2 data-zh="NVIDIA 绿，一条近乎无色的灰，三个功能色">NVIDIA Green, near-neutral gray, and three status colors</h2>
+    <p data-zh="每条色阶由一个种子色算出来。绿是 NVIDIA 绿本身，其余四个取自 NVIDIA 开源的设计系统 Elements。">Each scale starts with a seed color. The green scale uses NVIDIA Green. The other four seeds come from Elements, NVIDIA’s open-source design system.</p>
     <div class="scroll"><table>
-      <thead><tr><th>色阶</th><th>种子色</th><th>出处</th><th>管什么</th></tr></thead>
+      <thead><tr><th data-zh="色阶">Scale</th><th data-zh="种子色">Seed color</th><th data-zh="出处">Source</th><th data-zh="管什么">Use</th></tr></thead>
       <tbody>
-        <tr><td><span class="dot" style="--c:#777B7F"></span>中性灰 <code>gray</code></td><td class="n">#777B7F</td><td>Elements 的 gray-slate：色相 248，彩度 0.008，越靠近黑和白越淡</td><td>底色、边线、文字</td></tr>
-        <tr><td><span class="dot" style="--c:#76B900"></span>绿 <code>green</code></td><td class="n">#76B900</td><td>NVIDIA Green</td><td>留下的代码、通过的检查</td></tr>
-        <tr><td><span class="dot" style="--c:#E6364E"></span>红 <code>red</code></td><td class="n">#E6364E</td><td>Elements 的 red-cardinal（危险）</td><td>被拦住、失败</td></tr>
-        <tr><td><span class="dot" style="--c:#FDD506"></span>黄 <code>yellow</code></td><td class="n">#FDD506</td><td>Elements 的 yellow-nova（警告）</td><td>部分可用、没有可用测试、警告</td></tr>
-        <tr><td><span class="dot" style="--c:#248FFF"></span>蓝 <code>blue</code></td><td class="n">#248FFF</td><td>Elements 的 blue-cobalt（运行中、高亮）</td><td>进行中的阶段、选中的项、链接</td></tr>
+        <tr><td><span class="dot" style="--c:#777B7F"></span><span data-zh="中性灰 ">Neutral </span><code>gray</code></td><td class="n">#777B7F</td><td data-zh="Elements 的 gray-slate：色相 248，彩度 0.008，越靠近黑和白越淡">Elements gray-slate has a hue of 248° and a chroma of 0.008. Chroma tapers off toward black and white.</td><td data-zh="底色、边线、文字">Backgrounds, borders, and text</td></tr>
+        <tr><td><span class="dot" style="--c:#76B900"></span><span data-zh="绿 ">NVIDIA </span><code>green</code></td><td class="n">#76B900</td><td>NVIDIA Green</td><td data-zh="留下的代码、通过的检查">Retained code and passing checks</td></tr>
+        <tr><td><span class="dot" style="--c:#E6364E"></span><span data-zh="红 ">Error </span><code>red</code></td><td class="n">#E6364E</td><td data-zh="Elements 的 red-cardinal（危险）">Elements red-cardinal (danger)</td><td data-zh="被拦住、失败">Blocked actions and failures</td></tr>
+        <tr><td><span class="dot" style="--c:#FDD506"></span><span data-zh="黄 ">Warning </span><code>yellow</code></td><td class="n">#FDD506</td><td data-zh="Elements 的 yellow-nova（警告）">Elements yellow-nova (warning)</td><td data-zh="部分可用、没有可用测试、警告">Partial support, missing tests, and warnings</td></tr>
+        <tr><td><span class="dot" style="--c:#248FFF"></span><span data-zh="蓝 ">Activity </span><code>blue</code></td><td class="n">#248FFF</td><td data-zh="Elements 的 blue-cobalt（运行中、高亮）">Elements blue-cobalt (activity and highlights)</td><td data-zh="进行中的阶段、选中的项、链接">Active stages, selected items, and links</td></tr>
       </tbody>
     </table></div>
-    <h3>每条 12 级，每一级有固定的用处</h3>
-    <p>种子色是第 9 级（带白框的那一格），第 1 级贴着页面底色。变量名是 <code>--色阶名-级数</code>，例如 <code>--green-9</code>；灰另有一套半透明的 <code>--gray-a1</code> 到 <code>--gray-a12</code>，用在盖在画面上的线和面。</p>
-    <div class="roles" aria-hidden="true"><span style="--n:2">1–2 底色</span><span style="--n:3">3–5 组件底色：平时、悬停、按下</span><span style="--n:3">6–8 边线：淡、常规、强</span><span style="--n:2">9–10 实心填充</span><span style="--n:2">11–12 文字</span></div>
-    <div class="themebox"><span class="m">深色，页面底色 #050607（主页）</span><div data-scales="dark"></div></div>
-    <div class="themebox theme-light"><span class="m">浅色，页面底色 #FFFFFF（产品界面、文档）</span><div data-scales="light"></div></div>
-    <h3>用色的规矩</h3>
+    <h3 data-zh="每条 12 级，每一级有固定的用处">Each of the 12 steps has a role</h3>
+    <p><span data-zh="种子色是第 9 级（带白框的那一格），第 1 级贴着页面底色。变量名是 ">The outlined swatch at step 9 is the seed. Step 1 sits closest to the page background. CSS variables follow the pattern </span><code data-zh="--色阶名-级数">--scale-step</code><span data-zh="，例如 ">, as in </span><code>--green-9</code><span data-zh="；灰另有一套半透明的 ">. For lines and surfaces that overlay other content, use translucent grays from </span><code>--gray-a1</code><span data-zh=" 到 "> through </span><code>--gray-a12</code><span data-zh="，用在盖在画面上的线和面。">.</span></p>
+    <div class="roles" aria-hidden="true"><span style="--n:2" data-zh="1–2 底色">1–2 Backgrounds</span><span style="--n:3" data-zh="3–5 组件底色：平时、悬停、按下">3–5 Components · rest, hover, press</span><span style="--n:3" data-zh="6–8 边线：淡、常规、强">6–8 Borders · subtle, regular, strong</span><span style="--n:2" data-zh="9–10 实心填充">9–10 Solid fills</span><span style="--n:2" data-zh="11–12 文字">11–12 Text</span></div>
+    <div class="themebox"><span class="m" data-zh="深色，页面底色 #050607（主页）">Dark · Homepage background #050607</span><div data-scales="dark"></div></div>
+    <div class="themebox theme-light"><span class="m" data-zh="浅色，页面底色 #FFFFFF（产品界面、文档）">Light · Interface and documentation background #FFFFFF</span><div data-scales="light"></div></div>
+    <h3 data-zh="用色的规矩">Using color</h3>
     <div class="grid3" style="margin-top:18px">
-      <div class="box find"><h4>平时只有灰和绿</h4><ul><li>页面的底、线、字都用中性灰。绿色是唯一的点缀，不做大面积底色。</li><li>红、黄、蓝只在表示状态时出现。</li></ul></div>
-      <div class="box find"><h4>每个颜色只说一件事</h4><ul><li>绿：留下的代码、通过。红：被拦住、失败。</li><li>黄：部分可用、警告。蓝：运行中、选中。</li></ul></div>
-      <div class="box find"><h4>实心块上的字</h4><ul><li>绿、黄、蓝的实心块上用深色字，红的实心块上用白字。</li><li>彩色文字用第 11 级，不用第 9 级。深色下的绿是例外，第 9 级本身就够清楚。</li></ul></div>
+      <div class="box find"><h4 data-zh="平时只有灰和绿">Start with gray and green</h4><ul><li data-zh="页面的底、线、字都用中性灰。绿色是唯一的点缀，不做大面积底色。">Use neutral gray for backgrounds, borders, and text. Keep green to small accents.</li><li data-zh="红、黄、蓝只在表示状态时出现。">Reserve red, yellow, and blue for status.</li></ul></div>
+      <div class="box find"><h4 data-zh="每个颜色只说一件事">Keep meanings consistent</h4><ul><li data-zh="绿：留下的代码、通过。红：被拦住、失败。">Green marks retained code and passing checks. Red signals a block or failure.</li><li data-zh="黄：部分可用、警告。蓝：运行中、选中。">Yellow flags partial support and warnings. Blue marks active or selected items.</li></ul></div>
+      <div class="box find"><h4 data-zh="实心块上的字">Text on solid fills</h4><ul><li data-zh="绿、黄、蓝的实心块上用深色字，红的实心块上用白字。">Use dark text on green, yellow, and blue. Use white text on red.</li><li data-zh="彩色文字用第 11 级，不用第 9 级。深色下的绿是例外，第 9 级本身就够清楚。">Choose step 11 for colored text. On dark surfaces, green at step 9 already has enough contrast.</li></ul></div>
     </div>
-    <p class="m" style="margin-top:22px">色阶由 design/palette.py 从这 5 个种子色生成，写入 design/colors.css。要改颜色，改种子色后重新运行它。</p>
+    <p class="m" style="margin-top:22px" data-zh="色阶由 design/palette.py 从这 5 个种子色生成，写入 design/colors.css。要改颜色，改种子色后重新运行它。">The original design/palette.py script generates design/colors.css from the five seeds. To regenerate the scales, edit the seeds and rerun the script.</p>
   </section>
 
   <section class="sec" id="use">
-    <p class="m">02 取色的名字</p>
-    <h2>页面按用处取色，不直接写颜色</h2>
-    <p>色阶上面有一层按用处起的名字，页面只用这些名字。它们和主页 <code>src/base.html</code> 里已有的变量同名。</p>
+    <p class="m" data-zh="02 取色的名字">02 Color tokens</p>
+    <h2 data-zh="页面按用处取色，不直接写颜色">Choose colors by role</h2>
+    <p><span data-zh="色阶上面有一层按用处起的名字，页面只用这些名字。它们和主页 ">Each token names a use and points to a step on a color scale. The names match the variables in the homepage template </span><code>src/base.html</code><span data-zh=" 里已有的变量同名。">.</span></p>
     <div class="scroll"><table>
-      <thead><tr><th>变量</th><th>深色</th><th>浅色</th><th>用在哪里</th></tr></thead>
+      <thead><tr><th data-zh="变量">Token</th><th data-zh="深色">Dark</th><th data-zh="浅色">Light</th><th data-zh="用在哪里">Use</th></tr></thead>
       <tbody data-tokens></tbody>
     </table></div>
 
-    <h3>产品里的状态</h3>
-    <p>每种状态有一组五个取值：浅底、边线、彩色文字、实心色、实心色上的字。</p>
+    <h3 data-zh="产品里的状态">Interface states</h3>
+    <p data-zh="每种状态有一组五个取值：浅底、边线、彩色文字、实心色、实心色上的字。">Each state has five tokens for a tinted background, a border, text, a solid fill, and text on that fill.</p>
     <div class="grid2">
-      <div class="themebox demo" style="margin-top:0"><div><span class="m">深色</span><div class="line"><span class="tag ok">通过</span><span class="tag bad">未通过</span><span class="tag warn">部分可用</span><span class="tag info">运行中</span><span class="tag info">已选中</span><span class="tag off">不在范围内</span></div></div>
-        <div class="line"><span class="btn go">Read the paper</span><span class="btn gh">Get the code</span><span class="btn ok">Submit &amp; start</span><span class="btn info">全部功能</span></div>
+      <div class="themebox demo" style="margin-top:0"><div><span class="m" data-zh="深色">Dark</span><div class="line"><span class="tag ok" data-zh="通过">Passed</span><span class="tag bad" data-zh="未通过">Failed</span><span class="tag warn" data-zh="部分可用">Partial</span><span class="tag info" data-zh="运行中">Running</span><span class="tag info" data-zh="已选中">Selected</span><span class="tag off" data-zh="不在范围内">Out of scope</span></div></div>
+        <div class="line"><span class="btn go">Read the paper</span><span class="btn gh">Get the code</span><span class="btn ok">Submit &amp; start</span><span class="btn info" data-zh="全部功能">All features</span></div>
         <div class="read"><div class="r"><span>original</span><span class="bar"><i></i></span><span><b>76,888</b> lines</span></div><div class="r nano"><span>nano</span><span class="bar"><i></i></span><span><b>36,458</b> lines</span></div></div>
-        <div class="nodes"><div class="node" style="--edge:var(--ok)"><b>structures</b><p>12 项检查，全部通过</p><span class="tag ok">通过</span></div><div class="node" style="--edge:var(--warn)"><b>export</b><p>9 项里 7 项通过</p><span class="tag warn">部分可用</span></div><div class="node" style="--edge:var(--gray-7)"><b>model_zoo</b><p>没有选中</p><span class="tag off">不在范围内</span></div></div>
+        <div class="nodes"><div class="node" style="--edge:var(--ok)"><b>structures</b><p data-zh="12 项检查，全部通过">All 12 checks passed</p><span class="tag ok" data-zh="通过">Passed</span></div><div class="node" style="--edge:var(--warn)"><b>export</b><p data-zh="9 项里 7 项通过">7 of 9 checks passed</p><span class="tag warn" data-zh="部分可用">Partial</span></div><div class="node" style="--edge:var(--gray-7)"><b>model_zoo</b><p data-zh="没有选中">Not selected</p><span class="tag off" data-zh="不在范围内">Out of scope</span></div></div>
       </div>
-      <div class="themebox theme-light demo" style="margin-top:0"><div><span class="m">浅色</span><div class="line"><span class="tag ok">通过</span><span class="tag bad">未通过</span><span class="tag warn">部分可用</span><span class="tag info">运行中</span><span class="tag info">已选中</span><span class="tag off">不在范围内</span></div></div>
-        <div class="line"><span class="btn go">Read the paper</span><span class="btn gh">Get the code</span><span class="btn ok">Submit &amp; start</span><span class="btn info">全部功能</span></div>
+      <div class="themebox theme-light demo" style="margin-top:0"><div><span class="m" data-zh="浅色">Light</span><div class="line"><span class="tag ok" data-zh="通过">Passed</span><span class="tag bad" data-zh="未通过">Failed</span><span class="tag warn" data-zh="部分可用">Partial</span><span class="tag info" data-zh="运行中">Running</span><span class="tag info" data-zh="已选中">Selected</span><span class="tag off" data-zh="不在范围内">Out of scope</span></div></div>
+        <div class="line"><span class="btn go">Read the paper</span><span class="btn gh">Get the code</span><span class="btn ok">Submit &amp; start</span><span class="btn info" data-zh="全部功能">All features</span></div>
         <div class="read"><div class="r"><span>original</span><span class="bar"><i></i></span><span><b>76,888</b> lines</span></div><div class="r nano"><span>nano</span><span class="bar"><i></i></span><span><b>36,458</b> lines</span></div></div>
-        <div class="nodes"><div class="node" style="--edge:var(--ok)"><b>structures</b><p>12 项检查，全部通过</p><span class="tag ok">通过</span></div><div class="node" style="--edge:var(--warn)"><b>export</b><p>9 项里 7 项通过</p><span class="tag warn">部分可用</span></div><div class="node" style="--edge:var(--gray-7)"><b>model_zoo</b><p>没有选中</p><span class="tag off">不在范围内</span></div></div>
+        <div class="nodes"><div class="node" style="--edge:var(--ok)"><b>structures</b><p data-zh="12 项检查，全部通过">All 12 checks passed</p><span class="tag ok" data-zh="通过">Passed</span></div><div class="node" style="--edge:var(--warn)"><b>export</b><p data-zh="9 项里 7 项通过">7 of 9 checks passed</p><span class="tag warn" data-zh="部分可用">Partial</span></div><div class="node" style="--edge:var(--gray-7)"><b>model_zoo</b><p data-zh="没有选中">Not selected</p><span class="tag off" data-zh="不在范围内">Out of scope</span></div></div>
       </div>
     </div>
     <div class="scroll"><table>
-      <thead><tr><th>状态</th><th>色阶</th><th>变量</th><th>用在哪里</th></tr></thead>
+      <thead><tr><th data-zh="状态">Status</th><th data-zh="色阶">Scale</th><th data-zh="变量">Token</th><th data-zh="用在哪里">Use</th></tr></thead>
       <tbody>
-        <tr><td><span class="tag ok">通过</span></td><td>绿</td><td><code>--ok-soft --ok-line --ok-text --ok --on-ok</code></td><td>留下的代码、通过的检查、交付</td></tr>
-        <tr><td><span class="tag bad">未通过</span></td><td>红</td><td><code>--bad-*</code></td><td>失败的检查、被防火墙拦住、出错</td></tr>
-        <tr><td><span class="tag warn">部分可用</span></td><td>黄</td><td><code>--warn-*</code></td><td>部分通过、没有可用测试、软目标未达</td></tr>
-        <tr><td><span class="tag info">运行中</span></td><td>蓝</td><td><code>--info-*</code>，<code>--pick-*</code></td><td>正在进行的阶段、选中的项、当前的页签、链接</td></tr>
-        <tr><td><span class="tag off">不在范围内</span></td><td>中性灰</td><td><code>--gray-3 --gray-6 --ink-2</code></td><td>没选的功能、停用的控件</td></tr>
+        <tr><td><span class="tag ok" data-zh="通过">Passed</span></td><td data-zh="绿">Green</td><td><code>--ok-soft --ok-line --ok-text --ok --on-ok</code></td><td data-zh="留下的代码、通过的检查、交付">Retained code, passing checks, and delivered work</td></tr>
+        <tr><td><span class="tag bad" data-zh="未通过">Failed</span></td><td data-zh="红">Red</td><td><code>--bad-*</code></td><td data-zh="失败的检查、被防火墙拦住、出错">Failed checks, firewall blocks, and errors</td></tr>
+        <tr><td><span class="tag warn" data-zh="部分可用">Partial</span></td><td data-zh="黄">Yellow</td><td><code>--warn-*</code></td><td data-zh="部分通过、没有可用测试、软目标未达">Partial success, unavailable tests, and unmet optional goals</td></tr>
+        <tr><td><span class="tag info" data-zh="运行中">Running</span></td><td data-zh="蓝">Blue</td><td><code>--info-*</code><span data-zh="，">, </span><code>--pick-*</code></td><td data-zh="正在进行的阶段、选中的项、当前的页签、链接">Active stages, selected items, the current tab, and links</td></tr>
+        <tr><td><span class="tag off" data-zh="不在范围内">Out of scope</span></td><td data-zh="中性灰">Neutral gray</td><td><code>--gray-3 --gray-6 --ink-2</code></td><td data-zh="没选的功能、停用的控件">Unselected features and disabled controls</td></tr>
       </tbody>
     </table></div>
   </section>
 
   <section class="sec" id="contrast">
-    <p class="m">03 对比度</p>
-    <h2>文字在各种底色上都算过</h2>
-    <p>数字是 WCAG 对比度。正文和小字需要 4.5 以上，大字和图形需要 3 以上，不达标的标红。实心色（第 9 级）不是用来当文字的，列出来是为了说明哪些情况下可以；红色实心块上的白字是 4.2，只用于粗体的按钮文字。</p>
+    <p class="m" data-zh="03 对比度">03 Contrast</p>
+    <h2 data-zh="文字在各种底色上都算过">Contrast across surfaces</h2>
+    <p data-zh="数字是 WCAG 对比度。正文和小字需要 4.5 以上，大字和图形需要 3 以上，不达标的标红。实心色（第 9 级）不是用来当文字的，列出来是为了说明哪些情况下可以；红色实心块上的白字是 4.2，只用于粗体的按钮文字。">The tables show WCAG contrast ratios. Body text and small labels need at least 4.5, and large text and graphics need at least 3. Red numbers flag values below the threshold. The rows for step 9 show when a solid fill can also work as text. White on solid red measures 4.2, so we reserve it for bold button labels.</p>
     <div class="grid2">
-      <div class="scroll" style="margin-top:0"><table><thead><tr><th>深色</th><th>页面</th><th>卡片</th><th>组件</th></tr></thead><tbody data-contrast="dark"></tbody></table></div>
-      <div class="scroll" style="margin-top:0"><table><thead><tr><th>浅色</th><th>页面</th><th>卡片</th><th>组件</th></tr></thead><tbody data-contrast="light"></tbody></table></div>
+      <div class="scroll" style="margin-top:0"><table><thead><tr><th data-zh="深色">Dark</th><th data-zh="页面">Page</th><th data-zh="卡片">Card</th><th data-zh="组件">Component</th></tr></thead><tbody data-contrast="dark"></tbody></table></div>
+      <div class="scroll" style="margin-top:0"><table><thead><tr><th data-zh="浅色">Light</th><th data-zh="页面">Page</th><th data-zh="卡片">Card</th><th data-zh="组件">Component</th></tr></thead><tbody data-contrast="light"></tbody></table></div>
     </div>
   </section>
 
   <section class="sec" id="type">
-    <p class="m">04 字体</p>
-    <h2>衬线标题，无衬线正文，等宽读数</h2>
-    <p>三款都是开源的可变字体。搭配和排法参照 Anthropic 官网：衬线体只做标题和大数字，正文和界面全用无衬线体，数字和代码用等宽体。</p>
+    <p class="m" data-zh="04 字体">04 Typefaces</p>
+    <h2 data-zh="衬线标题，无衬线正文，等宽读数">Serif headings, sans serif text, and monospaced numbers</h2>
+    <p data-zh="三款都是开源的可变字体。搭配和排法参照 Anthropic 官网：衬线体只做标题和大数字，正文和界面全用无衬线体，数字和代码用等宽体。">All three families are open-source variable fonts. The pairing follows Anthropic’s website. Use a serif for headings and large figures, a sans serif for body text and controls, and a monospaced face for readouts and code.</p>
     <div style="margin-top:26px;border-top:1px solid var(--line)">
-      <div class="face"><div><b>Source Serif 4</b><p class="m">--serif · 字重 430，另有斜体<br>标题、陈述、大数字</p></div><p class="show t-headline">Half the tokens. <em>All</em> the behavior. −49.44%</p></div>
-      <div class="face"><div><b>DM Sans</b><p class="m">--sans · 字重 400、500、600、700<br>正文、导航、按钮</p></div><p class="show" style="font-size:var(--text-7)">Nanolize rewrites a bloated repository from scratch into a nano one that coding agents read, change and run for fewer tokens. <b style="font-weight:600">Read the paper.</b></p></div>
-      <div class="face"><div><b>Geist Mono</b><p class="m">--mono · 字重 400、500<br>读数、代码、小标签</p></div><p class="show t-code" style="line-height:1.8">original 76,888 lines, 382 checks frozen<br><span style="color:var(--green)">nano 36,458 lines, 382 / 382 pass</span><br>$ nanolize serve</p></div>
-      <div class="face"><div><b>中文</b><p class="m">系统字体<br>衬线配宋体，无衬线配黑体</p></div><p class="show"><span style="font-family:var(--serif);font-size:var(--text-9);line-height:1.4;display:block">一半的 token，全部的行为。</span>nanolize 把臃肿的仓库从零重写成一个小得多的版本，agent 阅读、修改和运行它都更省。</p></div>
+      <div class="face"><div><b>Source Serif 4</b><p class="m"><span data-zh="--serif · 字重 430，另有斜体">--serif · Weight 430, with italic</span><br><span data-zh="标题、陈述、大数字">Headings, statements, and large figures</span></p></div><p class="show t-headline">Half the tokens. <em>All</em> the behavior. −49.44%</p></div>
+      <div class="face"><div><b>DM Sans</b><p class="m"><span data-zh="--sans · 字重 400、500、600、700">--sans · Weights 400, 500, 600, 700</span><br><span data-zh="正文、导航、按钮">Body text, navigation, and buttons</span></p></div><p class="show" style="font-size:var(--text-7)">Nanolize rewrites a bloated repository from scratch into a nano one that coding agents read, change and run for fewer tokens. <b style="font-weight:600">Read the paper.</b></p></div>
+      <div class="face"><div><b>Geist Mono</b><p class="m"><span data-zh="--mono · 字重 400、500">--mono · Weights 400, 500</span><br><span data-zh="读数、代码、小标签">Readouts, code, and small labels</span></p></div><p class="show t-code" style="line-height:1.8">original 76,888 lines, 382 checks frozen<br><span style="color:var(--green)">nano 36,458 lines, 382 / 382 pass</span><br>$ nanolize serve</p></div>
+      <div class="face"><div><b data-zh="中文">Chinese</b><p class="m"><span data-zh="系统字体">System fonts</span><br><span data-zh="衬线配宋体，无衬线配黑体">Song for serif, Hei for sans serif</span></p></div><p class="show"><span style="font-family:var(--serif);font-size:var(--text-9);line-height:1.4;display:block" data-zh="一半的 token，全部的行为。">Half the tokens. All the behavior.</span><span data-zh="nanolize 把臃肿的仓库从零重写成一个小得多的版本，agent 阅读、修改和运行它都更省。">Nanolize rewrites a large repository from scratch into a smaller one that takes agents fewer tokens to read, change, and run.</span></p></div>
     </div>
 
-    <h3>排法</h3>
+    <h3 data-zh="排法">Typesetting</h3>
     <div class="grid2">
-      <div class="box"><span class="m">标题：字重 430，视觉字号固定在 24</span>
+      <div class="box"><span class="m" data-zh="标题：字重 430，视觉字号固定在 24">Headings · Weight 430, optical size 24</span>
         <p class="t-headline" style="margin-top:14px;font-size:clamp(1.9rem,3.5vw,2.9rem)">Half the tokens.</p>
-        <p class="find" style="margin-top:14px;color:var(--ink-2);font-size:var(--text-5);line-height:1.6">衬线体带“视觉字号”这根轴。标题不让它自动取最细的一档，而是固定在 24，再把字重加到 430：笔画稳，在深色底上细线不断。字距 −0.02em。</p></div>
-      <div class="box"><span class="m">小字：字距放开</span>
+        <p class="find" style="margin-top:14px;color:var(--ink-2);font-size:var(--text-5);line-height:1.6" data-zh="衬线体带“视觉字号”这根轴。标题不让它自动取最细的一档，而是固定在 24，再把字重加到 430：笔画稳，在深色底上细线不断。字距 −0.02em。">Source Serif 4 has an optical size axis. Fixing it at 24 and setting the weight to 430 keeps fine strokes visible against dark backgrounds. Set letter spacing to −0.02em.</p></div>
+      <div class="box"><span class="m" data-zh="小字：字距放开">Small text · Wider letter spacing</span>
         <p class="t-readout" style="margin-top:14px;font-weight:400;color:var(--ink-2)">−58.72% tokens, 58 / 58 checks</p><p class="t-micro" style="margin-top:4px;color:var(--ink-2)">original repository · contract · firewall</p>
-        <p class="find" style="margin-top:14px;color:var(--ink-2);font-size:var(--text-5);line-height:1.6">13px 及以下加 0.01em，11px 加 0.018em。数字一律用等宽数字，上下行对得齐。</p></div>
-      <div class="box"><span class="m">导语：第一句粗体无衬线，后面接衬线</span>
+        <p class="find" style="margin-top:14px;color:var(--ink-2);font-size:var(--text-5);line-height:1.6" data-zh="13px 及以下加 0.01em，11px 加 0.018em。数字一律用等宽数字，上下行对得齐。">Add 0.01em of letter spacing at 13px and below. At 11px, use 0.018em. Tabular figures keep digits aligned across rows.</p></div>
+      <div class="box"><span class="m" data-zh="导语：第一句粗体无衬线，后面接衬线">Lead paragraphs · Open in bold sans serif, then switch to serif</span>
         <p class="t-lede" style="margin-top:14px;font-size:clamp(1.5rem,2.6vw,2.1rem)"><b>Bloat is cognitive load.</b> Agents pay for it in tokens, every time they read, change or run the code.</p>
-        <p class="find" style="margin-top:14px;color:var(--ink-2);font-size:var(--text-5);line-height:1.6">用在一段话需要先给出一句结论的地方。粗体用 DM Sans 700。</p></div>
-      <div class="box"><span class="m">粗体和斜体都是真的字体</span>
+        <p class="find" style="margin-top:14px;color:var(--ink-2);font-size:var(--text-5);line-height:1.6" data-zh="用在一段话需要先给出一句结论的地方。粗体用 DM Sans 700。">Use this treatment to lead with the main point. Set the opening sentence in DM Sans 700.</p></div>
+      <div class="box"><span class="m" data-zh="粗体和斜体都是真的字体">Bold and italic font styles</span>
         <p class="t-headline" style="margin-top:14px;font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.2">Half the tokens. <em>All</em> the behavior.</p>
-        <p class="find" style="margin-top:14px;color:var(--ink-2);font-size:var(--text-5);line-height:1.6">页面设了 <code>font-synthesis: none</code>，浏览器不会自己把字压斜或描粗。衬线体有单独的斜体文件，用于标题里的强调。</p></div>
+        <p class="find" style="margin-top:14px;color:var(--ink-2);font-size:var(--text-5);line-height:1.6"><span data-zh="页面设了 ">The page sets </span><code>font-synthesis: none</code><span data-zh="，浏览器不会自己把字压斜或描粗。衬线体有单独的斜体文件，用于标题里的强调。"> to prevent the browser from simulating bold or italic. A separate serif italic file supplies emphasis in headings.</span></p></div>
     </div>
 
-    <h3 id="sizes">字号：9 级文字，4 级标题</h3>
-    <p>每一级有名字，也有固定搭配的字体、行高和字距。下面每一行都是用对应的变量实际排出来的。正文是 17px、行高 1.55。</p>
+    <h3 id="sizes" data-zh="字号：9 级文字，4 级标题">Nine text sizes and four heading sizes</h3>
+    <p data-zh="每一级有名字，也有固定搭配的字体、行高和字距。下面每一行都是用对应的变量实际排出来的。正文是 17px、行高 1.55。">Each size pairs a named token with a typeface, line height, and letter spacing. The samples use the actual styles. Body text is 17px with a line height of 1.55.</p>
     <div class="ramp">
-      <div><span class="m">--display-4 · 44–94px · 页面大标题<br>衬线 430 · 行高 1.06 · 字距 −0.02em</span><span class="show t-hero" style="font-size:clamp(2.4rem,5.4vw,4.3rem)">Nanolize Code</span></div>
-      <div><span class="m">--display-3 · 34–64px · 专属页的页面标题<br>衬线 430 · 行高 1.08 · 字距 −0.02em</span><span class="show t-headline">Writing and checking never meet.</span></div>
-      <div><span class="m">--display-2 · 28–58px · 专属页的各节标题<br>衬线 430 · 行高 1.18 · 字距 −0.014em</span><span class="show t-statement">Bloat is cognitive load.</span></div>
-      <div><span class="m">--display-1 · 28–48px · 大数字<br>衬线 430 · 行高 1 · 等宽数字</span><span class="show t-number">549 / 549 &nbsp; 1h 11min</span></div>
-      <div><span class="m">--display-s2 · 26–44px · 主页的各节标题<br>衬线 430 · 行高 1.08 · 字距 −0.02em</span><span class="show t-headline" style="font-size:var(--display-s2)">Saving tokens.</span></div>
-      <div><span class="m">--display-s1 · 22–34px · 主页的陈述段<br>衬线 430 · 行高 1.3 · 字距 −0.014em</span><span class="show t-statement" style="font-size:var(--display-s1);line-height:1.3">Bloat is cognitive load.</span></div>
-      <div><span class="m">--text-9 · 24px · 小标题<br>无衬线 500 · 字距 −0.025em</span><span class="show" style="font-size:var(--text-9);font-weight:500;letter-spacing:-.025em">Read on</span></div>
-      <div><span class="m">--text-8 · 21px · 面板标题<br>无衬线 500 · 行高 1.1</span><span class="show t-title">Test designer</span></div>
-      <div><span class="m">--text-7 · 19px · 条目标题<br>无衬线 500 · 行高 1.3</span><span class="show t-item">Rewritten from a contract</span></div>
-      <div><span class="m">--text-6 · 17px · 正文<br>无衬线 400 · 行高 1.55</span><span class="show t-body">The author starts in an empty workspace with the behavior callers rely on.</span></div>
-      <div><span class="m">--text-5 · 15px · 导航、小按钮<br>无衬线 400 / 600</span><span class="show t-small">Method &nbsp; Results &nbsp; Use it &nbsp; Cite</span></div>
-      <div><span class="m">--text-4 · 14px · 终端<br>等宽 400 · 行高 1.9</span><span class="show t-code" style="line-height:1.5">$ python -m pip install -e .</span></div>
-      <div><span class="m">--text-3 · 13px · 读数、徽标<br>等宽 500 · 字距 +0.01em</span><span class="show t-readout">−58.72% tokens, 58 / 58 checks</span></div>
-      <div><span class="m">--text-2 · 12px · 小标签<br>等宽 400 · 字距 +0.01em</span><span class="show t-label">tokens, mean of eight libraries</span></div>
-      <div><span class="m">--text-1 · 11px · 图内标签<br>等宽 400 · 字距 +0.018em</span><span class="show t-micro" style="color:var(--ink-2)">original repository · contract · firewall</span></div>
+      <div><span class="m"><span data-zh="--display-4 · 44–94px · 页面大标题">--display-4 · 44–94px · Page title</span><br><span data-zh="衬线 430 · 行高 1.06 · 字距 −0.02em">Serif 430 · Line height 1.06 · Tracking −0.02em</span></span><span class="show t-hero" style="font-size:clamp(2.4rem,5.4vw,4.3rem)">Nanolize Code</span></div>
+      <div><span class="m"><span data-zh="--display-3 · 34–64px · 专属页的页面标题">--display-3 · 34–64px · Repository page title</span><br><span data-zh="衬线 430 · 行高 1.08 · 字距 −0.02em">Serif 430 · Line height 1.08 · Tracking −0.02em</span></span><span class="show t-headline">Writing and checking never meet.</span></div>
+      <div><span class="m"><span data-zh="--display-2 · 28–58px · 专属页的各节标题">--display-2 · 28–58px · Repository section heading</span><br><span data-zh="衬线 430 · 行高 1.18 · 字距 −0.014em">Serif 430 · Line height 1.18 · Tracking −0.014em</span></span><span class="show t-statement">Bloat is cognitive load.</span></div>
+      <div><span class="m"><span data-zh="--display-1 · 28–48px · 大数字">--display-1 · 28–48px · Large figures</span><br><span data-zh="衬线 430 · 行高 1 · 等宽数字">Serif 430 · Line height 1 · Tabular figures</span></span><span class="show t-number">549 / 549 &nbsp; 1h 11min</span></div>
+      <div><span class="m"><span data-zh="--display-s2 · 26–44px · 主页的各节标题">--display-s2 · 26–44px · Homepage section heading</span><br><span data-zh="衬线 430 · 行高 1.08 · 字距 −0.02em">Serif 430 · Line height 1.08 · Tracking −0.02em</span></span><span class="show t-headline" style="font-size:var(--display-s2)">Saving tokens.</span></div>
+      <div><span class="m"><span data-zh="--display-s1 · 22–34px · 主页的陈述段">--display-s1 · 22–34px · Homepage statement</span><br><span data-zh="衬线 430 · 行高 1.3 · 字距 −0.014em">Serif 430 · Line height 1.3 · Tracking −0.014em</span></span><span class="show t-statement" style="font-size:var(--display-s1);line-height:1.3">Bloat is cognitive load.</span></div>
+      <div><span class="m"><span data-zh="--text-9 · 24px · 小标题">--text-9 · 24px · Subheading</span><br><span data-zh="无衬线 500 · 字距 −0.025em">Sans serif 500 · Tracking −0.025em</span></span><span class="show" style="font-size:var(--text-9);font-weight:500;letter-spacing:-.025em">Read on</span></div>
+      <div><span class="m"><span data-zh="--text-8 · 21px · 面板标题">--text-8 · 21px · Panel title</span><br><span data-zh="无衬线 500 · 行高 1.1">Sans serif 500 · Line height 1.1</span></span><span class="show t-title">Test designer</span></div>
+      <div><span class="m"><span data-zh="--text-7 · 19px · 条目标题">--text-7 · 19px · Item title</span><br><span data-zh="无衬线 500 · 行高 1.3">Sans serif 500 · Line height 1.3</span></span><span class="show t-item">Rewritten from a contract</span></div>
+      <div><span class="m"><span data-zh="--text-6 · 17px · 正文">--text-6 · 17px · Body text</span><br><span data-zh="无衬线 400 · 行高 1.55">Sans serif 400 · Line height 1.55</span></span><span class="show t-body">The author starts in an empty workspace with the behavior callers rely on.</span></div>
+      <div><span class="m"><span data-zh="--text-5 · 15px · 导航、小按钮">--text-5 · 15px · Navigation and small buttons</span><br><span data-zh="无衬线 400 / 600">Sans serif 400 / 600</span></span><span class="show t-small">Method &nbsp; Results &nbsp; Use it &nbsp; Cite</span></div>
+      <div><span class="m"><span data-zh="--text-4 · 14px · 终端">--text-4 · 14px · Terminal</span><br><span data-zh="等宽 400 · 行高 1.9">Monospace 400 · Line height 1.9</span></span><span class="show t-code" style="line-height:1.5">$ python -m pip install -e .</span></div>
+      <div><span class="m"><span data-zh="--text-3 · 13px · 读数、徽标">--text-3 · 13px · Readouts and badges</span><br><span data-zh="等宽 500 · 字距 +0.01em">Monospace 500 · Tracking +0.01em</span></span><span class="show t-readout">−58.72% tokens, 58 / 58 checks</span></div>
+      <div><span class="m"><span data-zh="--text-2 · 12px · 小标签">--text-2 · 12px · Small labels</span><br><span data-zh="等宽 400 · 字距 +0.01em">Monospace 400 · Tracking +0.01em</span></span><span class="show t-label">tokens, mean of eight libraries</span></div>
+      <div><span class="m"><span data-zh="--text-1 · 11px · 图内标签">--text-1 · 11px · Diagram labels</span><br><span data-zh="等宽 400 · 字距 +0.018em">Monospace 400 · Tracking +0.018em</span></span><span class="show t-micro" style="color:var(--ink-2)">original repository · contract · firewall</span></div>
     </div>
   </section>
 
   <section class="sec" id="files">
-    <p class="m">05 字体文件</p>
-    <h2>用 Fontsource 自托管</h2>
-    <p>字体文件取自 Fontsource 的固定版本，放在仓库里由站点自己提供，读页面时不从任何别的网站加载。<code>design/fonts.py</code> 记着每个文件的包名、版本和校验值，缺了或者不对就重新取并核对；只需要 Python 3。</p>
+    <p class="m" data-zh="05 字体文件">05 Font files</p>
+    <h2 data-zh="用 Fontsource 自托管">Self-hosting with Fontsource</h2>
+    <p><span data-zh="字体文件取自 Fontsource 的固定版本，放在仓库里由站点自己提供，读页面时不从任何别的网站加载。">The site serves fonts from this repository using pinned versions from Fontsource. The original Python 3 script </span><code>design/fonts.py</code><span data-zh=" 记着每个文件的包名、版本和校验值，缺了或者不对就重新取并核对；只需要 Python 3。"> records the package, version, and checksum for each file. It downloads and verifies any missing or mismatched files.</span></p>
     <div class="scroll"><table>
-      <thead><tr><th>文件</th><th>Fontsource 包和版本</th><th>大小</th><th>内容</th></tr></thead>
+      <thead><tr><th data-zh="文件">File</th><th data-zh="Fontsource 包和版本">Fontsource package and version</th><th data-zh="大小">Size</th><th data-zh="内容">Coverage</th></tr></thead>
       <tbody>
-        <tr><td><code>source-serif-4-latin-opsz-normal</code></td><td>source-serif-4 5.3.1</td><td class="n">122 KB</td><td>衬线体，拉丁字符；字重 200–900，视觉字号 8–60</td></tr>
-        <tr><td><code>source-serif-4-latin-ext-opsz-normal</code></td><td>source-serif-4 5.3.1</td><td class="n">101 KB</td><td>衬线体，扩展拉丁字符</td></tr>
-        <tr><td><code>source-serif-4-latin-opsz-italic</code></td><td>source-serif-4 5.3.1</td><td class="n">130 KB</td><td>衬线体的斜体</td></tr>
-        <tr><td><code>dm-sans-latin-opsz-normal</code></td><td>dm-sans 5.3.0</td><td class="n">63 KB</td><td>无衬线体，拉丁字符；字重 100–1000，视觉字号 9–40</td></tr>
-        <tr><td><code>dm-sans-latin-ext-opsz-normal</code></td><td>dm-sans 5.3.0</td><td class="n">31 KB</td><td>无衬线体，扩展拉丁字符</td></tr>
-        <tr><td><code>geist-mono-latin-wght-normal</code></td><td>geist-mono 5.3.0</td><td class="n">23 KB</td><td>等宽体，拉丁字符；字重 100–900</td></tr>
-        <tr><td><code>geist-mono-latin-ext-wght-normal</code></td><td>geist-mono 5.3.0</td><td class="n">15 KB</td><td>等宽体，扩展拉丁字符</td></tr>
+        <tr><td><code>source-serif-4-latin-opsz-normal</code></td><td>source-serif-4 5.3.1</td><td class="n">122 KB</td><td data-zh="衬线体，拉丁字符；字重 200–900，视觉字号 8–60">Serif, Latin · Weight 200–900 · Optical size 8–60</td></tr>
+        <tr><td><code>source-serif-4-latin-ext-opsz-normal</code></td><td>source-serif-4 5.3.1</td><td class="n">101 KB</td><td data-zh="衬线体，扩展拉丁字符">Serif, extended Latin</td></tr>
+        <tr><td><code>source-serif-4-latin-opsz-italic</code></td><td>source-serif-4 5.3.1</td><td class="n">130 KB</td><td data-zh="衬线体的斜体">Serif italic</td></tr>
+        <tr><td><code>dm-sans-latin-opsz-normal</code></td><td>dm-sans 5.3.0</td><td class="n">63 KB</td><td data-zh="无衬线体，拉丁字符；字重 100–1000，视觉字号 9–40">Sans serif, Latin · Weight 100–1000 · Optical size 9–40</td></tr>
+        <tr><td><code>dm-sans-latin-ext-opsz-normal</code></td><td>dm-sans 5.3.0</td><td class="n">31 KB</td><td data-zh="无衬线体，扩展拉丁字符">Sans serif, extended Latin</td></tr>
+        <tr><td><code>geist-mono-latin-wght-normal</code></td><td>geist-mono 5.3.0</td><td class="n">23 KB</td><td data-zh="等宽体，拉丁字符；字重 100–900">Monospace, Latin · Weight 100–900</td></tr>
+        <tr><td><code>geist-mono-latin-ext-wght-normal</code></td><td>geist-mono 5.3.0</td><td class="n">15 KB</td><td data-zh="等宽体，扩展拉丁字符">Monospace, extended Latin</td></tr>
       </tbody>
     </table></div>
     <div class="grid2">
-      <div class="box find"><h4>按需加载</h4><ul><li>每个文件都声明了自己负责的字符范围。扩展拉丁字符和斜体只在页面上真的出现时才会被取，英文页面平时只用到三个文件。</li><li>三款字体都是 SIL 开源字体许可（OFL 1.1）。</li></ul></div>
-      <div class="box find"><h4>中文用系统字体</h4><ul><li>字体栈在拉丁字体后面接各系统自带的中文字体：衬线接宋体，无衬线和等宽接苹方、微软雅黑等黑体。中文页面不需要下载字体。</li></ul></div>
+      <div class="box find"><h4 data-zh="按需加载">Loading fonts on demand</h4><ul><li data-zh="每个文件都声明了自己负责的字符范围。扩展拉丁字符和斜体只在页面上真的出现时才会被取，英文页面平时只用到三个文件。">Each file declares its character range. Browsers load extended Latin and italic files only when needed. An English page typically uses three files.</li><li data-zh="三款字体都是 SIL 开源字体许可（OFL 1.1）。">All three typefaces use the SIL Open Font License (OFL 1.1).</li></ul></div>
+      <div class="box find"><h4 data-zh="中文用系统字体">System fonts for Chinese</h4><ul><li data-zh="字体栈在拉丁字体后面接各系统自带的中文字体：衬线接宋体，无衬线和等宽接苹方、微软雅黑等黑体。中文页面不需要下载字体。">For Chinese characters, the font stacks fall back to local fonts. Serif text uses a Song face. Sans serif and monospaced text use a Hei face such as PingFang or Microsoft YaHei. Chinese text needs no additional font downloads.</li></ul></div>
     </div>
   </section>
 </main>
@@ -261,8 +313,17 @@ td.n{font-family:var(--mono);font-size:var(--text-3);font-variant-numeric:tabula
 <script>
 (() => {
   const P = window.NANOLIZE_PALETTE, $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const NAME = { gray: '中性灰', green: '绿', red: '红', yellow: '黄', blue: '蓝' };
-  const WHY = { gray: 'NVIDIA 的石板灰', green: 'NVIDIA 绿', red: 'NVIDIA 的危险色', yellow: 'NVIDIA 的警告色', blue: 'NVIDIA 的运行色' };
+  // The same data attributes localize static copy and generated labels.
+  const label = (en, zh) => `<span data-zh="${zh}">${en}</span>`;
+  const names = { gray: 'Neutral gray', green: 'Green', red: 'Red', yellow: 'Yellow', blue: 'Blue' };
+  const namesZh = { gray: '中性灰', green: '绿', red: '红', yellow: '黄', blue: '蓝' };
+  const source = {
+    gray: label('NVIDIA slate gray', 'NVIDIA 的石板灰'),
+    green: label('NVIDIA Green', 'NVIDIA 绿'),
+    red: label('NVIDIA danger color', 'NVIDIA 的危险色'),
+    yellow: label('NVIDIA warning color', 'NVIDIA 的警告色'),
+    blue: label('NVIDIA activity color', 'NVIDIA 的运行色')
+  };
   const lin = c => c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4;
   const Y = h => [1, 3, 5].reduce((s, i, n) => s + [.2126, .7152, .0722][n] * lin(parseInt(h.slice(i, i + 2), 16) / 255), 0);
   const wcag = (a, b) => (Math.max(Y(a), Y(b)) + .05) / (Math.min(Y(a), Y(b)) + .05);
@@ -270,39 +331,98 @@ td.n{font-family:var(--mono);font-size:var(--text-3);font-variant-numeric:tabula
   /* the scales */
   for (const box of $$('[data-scales]')) {
     const T = P.themes[box.dataset.scales];
-    box.innerHTML = Object.entries(T.scales).map(([name, steps]) => `<div class="scale"><div class="who"><b>${NAME[name]}</b><span class="m">${name} · ${WHY[name]}</span></div><div class="steps">` +
+    box.innerHTML = Object.entries(T.scales).map(([name, steps]) => `<div class="scale"><div class="who"><b>${label(names[name], namesZh[name])}</b><span class="m">${name} · ${source[name]}</span></div><div class="steps">` +
       steps.map((h, i) => `<div class="sw${i === 8 ? ' seed' : ''}" title="--${name}-${i + 1}: ${h}"><i style="--c:${h}"></i><span><b>${i + 1}</b> ${h.slice(1)}</span></div>`).join('') + '</div></div>').join('');
   }
 
   /* the names pages take colours by, in both themes */
-  const cell = (label, hex) => `<span class="dot" style="--c:${hex}"></span>${label} <span class="m">${hex}</span>`;
+  const cell = (name, hex) => `<span class="dot" style="--c:${hex}"></span>${name} <span class="m">${hex}</span>`;
   const G = t => P.themes[t].scales, dk = t => t === 'dark';
   const TOKENS = [
-    ['--bg', t => cell('gray ' + (dk(t) ? 1 : 2), G(t).gray[dk(t) ? 0 : 1]), '页面底色'],
-    ['--panel、--card', t => dk(t) ? cell('gray 2', G(t).gray[1]) : cell('白', '#FFFFFF'), '卡片、面板'],
-    ['--line-2', t => cell('gray a' + (dk(t) ? 3 : 4), G(t).gray[dk(t) ? 2 : 3]), '淡的分隔线'],
-    ['--line', t => cell('gray a' + (dk(t) ? 4 : 5), G(t).gray[dk(t) ? 3 : 4]), '分隔线、面板边框'],
-    ['--line-strong', t => cell('gray a' + (dk(t) ? 6 : 7), G(t).gray[dk(t) ? 5 : 6]), '按钮描边、要强调的边线'],
-    ['--ink', t => cell('gray 12', G(t).gray[11]), '正文、标题'],
-    ['--ink-2', t => cell('gray 11', G(t).gray[10]), '次要文字、副标题'],
-    ['--ink-3', t => cell('标签灰', P.themes[t].label), '小标签（按对比度单独算的一个灰）'],
-    ['--mute', t => cell('gray 8', G(t).gray[7]), '灰色条、弱化的标记'],
-    ['--green', t => cell('green ' + (dk(t) ? 9 : 11), G(t).green[dk(t) ? 8 : 10]), '绿色文字'],
-    ['--green-f', t => cell('green 9', G(t).green[8]), '绿色填充'],
-    ['--red', t => cell('red 11', G(t).red[10]), '红色文字'],
-    ['--red-f', t => cell('red 9', G(t).red[8]), '红色填充'],
+    ['--bg', t => cell('gray ' + (dk(t) ? 1 : 2), G(t).gray[dk(t) ? 0 : 1]), label('Page background', '页面底色')],
+    [label('--panel, --card', '--panel、--card'), t => dk(t) ? cell('gray 2', G(t).gray[1]) : cell(label('White', '白'), '#FFFFFF'), label('Cards and panels', '卡片、面板')],
+    ['--line-2', t => cell('gray a' + (dk(t) ? 3 : 4), G(t).gray[dk(t) ? 2 : 3]), label('Subtle dividers', '淡的分隔线')],
+    ['--line', t => cell('gray a' + (dk(t) ? 4 : 5), G(t).gray[dk(t) ? 3 : 4]), label('Dividers and panel borders', '分隔线、面板边框')],
+    ['--line-strong', t => cell('gray a' + (dk(t) ? 6 : 7), G(t).gray[dk(t) ? 5 : 6]), label('Button outlines and prominent borders', '按钮描边、要强调的边线')],
+    ['--ink', t => cell('gray 12', G(t).gray[11]), label('Body text and headings', '正文、标题')],
+    ['--ink-2', t => cell('gray 11', G(t).gray[10]), label('Secondary text and subheadings', '次要文字、副标题')],
+    ['--ink-3', t => cell(label('Label gray', '标签灰'), P.themes[t].label), label('Small labels in a gray tuned for contrast', '小标签（按对比度单独算的一个灰）')],
+    ['--mute', t => cell('gray 8', G(t).gray[7]), label('Muted bars and markers', '灰色条、弱化的标记')],
+    ['--green', t => cell('green ' + (dk(t) ? 9 : 11), G(t).green[dk(t) ? 8 : 10]), label('Green text', '绿色文字')],
+    ['--green-f', t => cell('green 9', G(t).green[8]), label('Green fill', '绿色填充')],
+    ['--red', t => cell('red 11', G(t).red[10]), label('Red text', '红色文字')],
+    ['--red-f', t => cell('red 9', G(t).red[8]), label('Red fill', '红色填充')],
   ];
   $$('[data-tokens]')[0].innerHTML = TOKENS.map(([v, f, use]) => `<tr><td><code>${v}</code></td><td>${f('dark')}</td><td>${f('light')}</td><td>${use}</td></tr>`).join('');
 
   /* contrast */
   for (const body of $$('[data-contrast]')) {
     const T = P.themes[body.dataset.contrast], S = T.scales, gr = S.gray, grounds = [gr[0], gr[1], gr[2]];
-    const rows = [['正文 gray 12', gr[11], 4.5], ['次要文字 gray 11', gr[10], 4.5], ['小标签', T.label, 4.5]]
-      .concat(['green', 'red', 'yellow', 'blue'].map(n => [`${NAME[n]}色文字 ${n} 11`, S[n][10], 4.5]))
-      .concat(['green', 'red', 'yellow', 'blue'].map(n => [`${NAME[n]}的实心色 ${n} 9`, S[n][8], 3]));
-    body.innerHTML = rows.map(([label, hex, need]) => `<tr><td><span class="dot" style="--c:${hex}"></span>${label}</td>` + grounds.map(bg => { const r = wcag(hex, bg); return `<td class="n ${r >= need ? '' : 'fail'}">${r.toFixed(2)}</td>`; }).join('') + '</tr>').join('') +
-      ['green', 'red', 'yellow', 'blue'].map(n => { const on = T.notes[n].on9, r = wcag(on, S[n][8]); return `<tr><td><span class="dot" style="--c:${S[n][8]}"></span>${NAME[n]}实心块上的字（${on === '#FFFFFF' ? '白' : '深色'}）</td><td class="n ${r >= 4.5 ? '' : 'fail'}" colspan="3">${r.toFixed(2)}</td></tr>`; }).join('');
+    const rows = [[label('Body text · gray 12', '正文 gray 12'), gr[11], 4.5], [label('Secondary text · gray 11', '次要文字 gray 11'), gr[10], 4.5], [label('Small labels', '小标签'), T.label, 4.5]]
+      .concat(['green', 'red', 'yellow', 'blue'].map(n => [label(`${names[n]} text · step 11`, `${namesZh[n]}色文字 ${n} 11`), S[n][10], 4.5]))
+      .concat(['green', 'red', 'yellow', 'blue'].map(n => [label(`${names[n]} fill · step 9`, `${namesZh[n]}的实心色 ${n} 9`), S[n][8], 3]));
+    body.innerHTML = rows.map(([rowLabel, hex, need]) => `<tr><td><span class="dot" style="--c:${hex}"></span>${rowLabel}</td>` + grounds.map(bg => { const r = wcag(hex, bg); return `<td class="n ${r >= need ? '' : 'fail'}">${r.toFixed(2)}</td>`; }).join('') + '</tr>').join('') +
+      ['green', 'red', 'yellow', 'blue'].map(n => {
+        const on = T.notes[n].on9, r = wcag(on, S[n][8]);
+        const white = on === '#FFFFFF';
+        const text = label(`${white ? 'White' : 'Dark'} text on ${n}`, `${namesZh[n]}实心块上的字（${white ? '白' : '深色'}）`);
+        return `<tr><td><span class="dot" style="--c:${S[n][8]}"></span>${text}</td><td class="n ${r >= 4.5 ? '' : 'fail'}" colspan="3">${r.toFixed(2)}</td></tr>`;
+      }).join('');
   }
+
+  // Store the English text once. Translation never replaces a link, table, or swatch.
+  const root = document.documentElement;
+  const button = document.querySelector('.language');
+  const target = button.querySelector('span');
+  const description = document.querySelector('meta[name="description"]');
+  const englishDescription = description.content;
+  const nav = document.querySelector('.jump');
+  const strings = $$('[data-zh]').map(el => [el, el.textContent]);
+  const preference = 'nanolize-design.language';
+
+  function setLanguage(lang) {
+    const zh = lang === 'zh-CN';
+    root.lang = lang;
+    for (const [el, en] of strings) el.textContent = zh ? el.dataset.zh : en;
+    description.content = zh ? '查看 Nanolize 的深浅色阶、界面配色、对比度、字体和字号样张。' : englishDescription;
+    nav.setAttribute('aria-label', zh ? '章节' : 'Guide sections');
+    target.lang = zh ? 'en' : 'zh-CN';
+    target.textContent = zh ? 'English' : '中文';
+    button.title = zh ? '切换到英文' : 'Switch to Simplified Chinese';
+    button.setAttribute('aria-label', button.title + ' (' + target.textContent + ')');
+  }
+
+  // Use the closest visible block as a scroll anchor even after scrolling past a hash.
+  function readingPosition() {
+    if (window.scrollY < 1) return null;
+    const edge = document.querySelector('.masthead').getBoundingClientRect().bottom;
+    const blocks = $$('.top > *, .sec > *, tr, .scale, .face, .ramp > div, .box, .node');
+    let closest, distance = Infinity;
+    for (const el of blocks) {
+      const rect = el.getBoundingClientRect();
+      if (rect.bottom <= edge || rect.top >= innerHeight) continue;
+      const delta = Math.abs(rect.top - edge);
+      if (delta < distance) {
+        closest = { el, top: rect.top };
+        distance = delta;
+      }
+    }
+    return closest;
+  }
+
+  try {
+    if (localStorage.getItem(preference) === 'zh-CN') setLanguage('zh-CN');
+  } catch { /* English is the default when storage is unavailable. */ }
+
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    const position = readingPosition();
+    setLanguage(root.lang === 'en' ? 'zh-CN' : 'en');
+    if (position) window.scrollBy(0, position.el.getBoundingClientRect().top - position.top);
+    try {
+      localStorage.setItem(preference, root.lang);
+    } catch { /* The switch still works for this visit. */ }
+  });
 })();
 </script>
 </body>

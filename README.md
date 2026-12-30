@@ -1,8 +1,10 @@
 # Nanolize Design
 
-**[Open the typography and color guide](https://nanolize.github.io/nanolize-design/)** · Simplified Chinese
+**[Open the typography and color guide](https://nanolize.github.io/nanolize-design/)** · English and Simplified Chinese
 
 Use the guide to choose colors, check contrast, and compare type at actual interface sizes. It shows dark and light themes on the same page.
+
+The guide opens in English. Use the language button in the upper right to switch between English and Simplified Chinese. The guide keeps your place and remembers your choice when browser storage is available.
 
 ## Find a style
 
